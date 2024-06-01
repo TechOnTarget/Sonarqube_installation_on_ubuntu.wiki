@@ -41,7 +41,9 @@ iv) Custom port = 9000
 `sudo apt install postgresql postgresql-contrib -y`
 
 `sudo systemctl enable postgresql`
+
 `sudo systemctl start postgresql`
+
 `sudo systemctl status postgresql`
 
 `psql --version`
