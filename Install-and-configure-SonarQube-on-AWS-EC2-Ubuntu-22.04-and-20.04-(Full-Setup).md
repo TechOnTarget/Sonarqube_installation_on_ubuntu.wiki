@@ -50,40 +50,56 @@ iv) Custom port = 9000
 
 
 `sudo -i -u postgres`
+
 `createuser ddsonar`
 
 `psql`
+
 `ALTER USER ddsonar WITH ENCRYPTED password 'mwd#2%#!!#%rgs';`
+
 `CREATE DATABASE ddsonarqube OWNER ddsonar;`
+
 `GRANT ALL PRIVILEGES ON DATABASE ddsonarqube to ddsonar;`
+
 `\l  #To check the created database`
+
 `\du # To check the created database user`
+
 `\q  # Exit PostgreSQL.`
+
 `exit`
 
 
 5) Download and Install SonarQube
 
 `sudo apt install zip -y`
+
 `sudo wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.0.0.68432.zip`
+
 `sudo unzip sonarqube-10.0.0.68432.zip`
+
 `sudo mv sonarqube-10.0.0.68432 sonarqube`
+
 `sudo mv sonarqube /opt/`
 
 
 6) Add SonarQube Group and User
 
 `sudo groupadd ddsonar`
+
 `sudo useradd -d /opt/sonarqube -g ddsonar ddsonar`
+
 `sudo chown ddsonar:ddsonar /opt/sonarqube -R`
 
 
 #community branch plugin
 
 `cd /opt/sonarqube/extensions/plugins`
+
 `sudo wget https://github.com/mc1arke/sonarqube-community-branch-plugin/releases/download/1.15.0/sonarqube-community-branch-plugin-1.15.0.jar`
 
 `sonar.web.javaAdditionalOpts=-javaagent:/opt/sonarqube/extensions/plugins/sonarqube-community-branch-plugin-1.15.0.jar=web`
+
 `sonar.ce.javaAdditionalOpts=-javaagent:/opt/sonarqube/extensions/plugins/sonarqube-community-branch-plugin-1.15.0.jar=ce`
 
 7) Configure SonarQube
@@ -91,6 +107,7 @@ iv) Custom port = 9000
 
 #add the database user and Database password
 `sonar.jdbc.username=ddsonar`
+
 `sonar.jdbc.password=mwd#2%#!!#%rgs`
 
 Also add the url of postgres db
@@ -106,24 +123,28 @@ Also add the url of postgres db
 
 `sudo vi /etc/systemd/system/sonar.service`
 
-`[Unit]`
-`Description=SonarQube service`
-`After=syslog.target network.target`
-`[Service]`
-`Type=forking`
-`ExecStart=/opt/sonarqube/bin/linux-x86-64/sonar.sh start`
-`ExecStop=/opt/sonarqube/bin/linux-x86-64/sonar.sh stop`
-`User=ddsonar`
-`Group=ddsonar`
-`Restart=always`
-`LimitNOFILE=65536`
-`LimitNPROC=4096`
-`[Install]`
-`WantedBy=multi-user.target`
+
+[Unit]
+Description=SonarQube service
+After=syslog.target network.target
+[Service]
+Type=forking
+ExecStart=/opt/sonarqube/bin/linux-x86-64/sonar.sh start
+ExecStop=/opt/sonarqube/bin/linux-x86-64/sonar.sh stop
+User=ddsonar
+Group=ddsonar
+Restart=always
+LimitNOFILE=65536
+LimitNPROC=4096
+[Install]
+WantedBy=multi-user.target
+
 
 
 `sudo systemctl enable sonar`
+
 `sudo systemctl start sonar`
+
 `sudo systemctl status sonar`
 
 
@@ -131,9 +152,13 @@ Also add the url of postgres db
 
 `sudo vi /etc/sysctl.conf`
 
+
 `vm.max_map_count=262144`
+
 `fs.file-max=65536`
+
 `ulimit -n 65536`
+
 `ulimit -u 4096`
 
 `sudo reboot`
@@ -194,3 +219,4 @@ then certificates will install automaically and we can access over https.
 ### ****Reference links -****
 
 branch plugin - https://github.com/mc1arke/sonarqube-community-branch-plugin
+***
