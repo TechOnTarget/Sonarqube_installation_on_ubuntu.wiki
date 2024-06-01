@@ -23,7 +23,7 @@ iv) Custom port = 9000
 
 2) Let's rejuvenate our Ubuntu server
 
-sudo apt update
+`sudo apt update`
 
 
 3) Install OpenJDK 17
