@@ -28,6 +28,7 @@ Ensure SonarQube is not running before the upgrade:
 Unzip the downloaded file and move it to the appropriate directory:
 
 `unzip 10.6.0.92116.zip`
+
 `sudo mv sonarqube-10.6.0.92116 /opt/sonarqube`
 
 ## 5. Install Community Branch Plugin
@@ -35,6 +36,7 @@ Unzip the downloaded file and move it to the appropriate directory:
 Install the SonarQube Community Branch Plugin:
 
 `cd /opt/sonarqube/extensions/plugins`
+
 `sudo wget https://github.com/mc1arke/sonarqube-community-branch-plugin/releases/download/1.22.0/sonarqube-community-branch-plugin-1.22.0.jar`
 
 ## 6. Compare Configuration Files 
@@ -49,10 +51,13 @@ Check for differences in the configuration files:
 Update the necessary properties in the new SonarQube configuration file:
 
 `sonar.jdbc.username=ddsonar`
+
 `sonar.jdbc.password=mwd#2%#!!#%rgs`
+
 `sonar.jdbc.url=jdbc:postgresql://localhost:5432/ddsonarqube`
 
 `sonar.web.javaAdditionalOpts=-javaagent:/opt/sonarqube/extensions/plugins/sonarqube-community-branch-plugin-1.22.0.jar=web`
+
 `sonar.ce.javaAdditionalOpts=-javaagent:/opt/sonarqube/extensions/plugins/sonarqube-community-branch-plugin-1.22.0.jar=ce`
 
 ## 8. Set Permissions
@@ -61,6 +66,7 @@ Ensure the correct ownership and permissions are set for the new installation:
 
 
 `sudo chown -R ddsonar:ddsonar /opt/sonarqube`
+
 `sudo chmod -R 755 /opt/sonarqube`
 
 ## 9. Start SonarQube
@@ -68,12 +74,14 @@ Ensure the correct ownership and permissions are set for the new installation:
 Restart SonarQube and check its status:
 
 `sudo systemctl start sonarqube`
+
 `sudo systemctl status sonarqube`
 
 ## 10. Backup the Database
 Create a backup of the SonarQube database:
 
 `sudo mkdir -p /opt/backup/`
+
 `sudo pg_dump -U ddsonar -h localhost -F c -b -v -f /opt/backup/sonarqube_backup.dump ddsonarqube`
 
 ## 11. Apply Database Migrations
