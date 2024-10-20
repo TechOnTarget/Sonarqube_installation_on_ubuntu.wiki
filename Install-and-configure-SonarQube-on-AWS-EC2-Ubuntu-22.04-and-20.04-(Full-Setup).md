@@ -1,6 +1,6 @@
 # How to install and configure SonarQube on AWS EC2 Ubuntu 22.04 and 20.04 (Full Setup) ?
 
-[Our  youtube video]
+[Our youtube video](https://youtu.be/vPJjFpAD9aI)
 
 ### Server Specification (Please choose as per your requirement):
 
