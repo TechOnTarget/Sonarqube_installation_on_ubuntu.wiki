@@ -69,8 +69,6 @@ Ensure the correct ownership and permissions are set for the new installation:
 
 `sudo chmod -R 755 /opt/sonarqube`
 
-`sudo chown -R ddsonar:ddsonar /opt/sonarqube
- sudo chmod -R 755 /opt/sonarqube`
 
 ## 9. Start SonarQube
 
